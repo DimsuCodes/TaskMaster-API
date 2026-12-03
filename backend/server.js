@@ -2,7 +2,7 @@ import 'dotenv/config'; // loads values from my .env file into process.env
 import db from './config/connection.js'
 import express from 'express'; // imwporting express to build a server and api routes.
 import routes from './routes/index.js';
-
+import cors from 'cors';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -10,8 +10,8 @@ const PORT = process.env.PORT || 3001;
 //then we use app ro add routes, middleware and to start the server.
 
 app.use(express.urlencoded({ extended: true }));
+app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
-app.use(passport.initialize());
 app.use(routes);
 
 db.once('open', () => {
